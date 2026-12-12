@@ -14,5 +14,20 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "app/design/frontend/Acme/default/Magento_Cms/templates/home.phtml": "<section class=\"hero\">Home</section>\n",
+    "app/design/frontend/Acme/default/Magento_Theme/templates/html/header.phtml": "<header class=\"page-header\">\n  <span>Welcome</span>\n</header>\n",
+    "app/design/frontend/Acme/default/Magento_Theme/templates/promo.phtml": "<div class=\"promo\">Promo</div>\n",
+    "app/design/frontend/Acme/default/theme.xml": "<theme><title>Acme</title><parent>Magento/luma</parent></theme>\n",
+    "app/etc/env.php": "<?php\nreturn ['MAGE_MODE' => 'developer'];\n",
+    "bin/magento": "#!/usr/bin/env php\n<?php\n",
+    "composer.json": "{\n  \"name\": \"acme/site\",\n  \"require\": {\n    \"magento/product-community-edition\": \"2.4.7\"\n  }\n}\n"
+  },
+  "production": {
+    "pub/static/frontend/Acme/default/en_US/js/theme.js": "define([], function () {});\n"
+  },
+  "rendered": {
+    "index.html": "<body><div class=\"debugging-hints\"><div class=\"debugging-hint-template-file\" title=\"/var/www/html/app/design/frontend/Acme/default/Magento_Theme/templates/html/header.phtml\"></div><header id=\"header\" class=\"page-header\"><span>Welcome</span></header></div><div class=\"debugging-hints\"><div class=\"debugging-hint-template-file\" title=\"/var/www/html/vendor/magento/module-cms/view/frontend/templates/widget/static_block/default.phtml\"></div><div id=\"block\" class=\"widget block\">CMS block</div></div></body>\n"
+  }
 }
