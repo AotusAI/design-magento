@@ -1,0 +1,121 @@
+{
+  "id": "magento",
+  "name": "Magento / Adobe Commerce",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "Magento 2 and Adobe Commerce storefront themes (Luma or Hyva).",
+  "detect": {
+    "files": [
+      "bin/magento",
+      "app/etc/env.php",
+      "app/design/frontend/**/theme.xml"
+    ],
+    "composer": [
+      "magento/product-community-edition",
+      "magento/product-enterprise-edition",
+      "magento/magento2-base"
+    ],
+    "weights": {
+      "file": 0.3,
+      "dep": 0.6
+    }
+  },
+  "devServer": {
+    "command": "ddev start",
+    "url": "https://localhost",
+    "timeoutSec": 300,
+    "alternatives": [
+      {
+        "when": ".ddev/config.yaml",
+        "command": "ddev start"
+      },
+      {
+        "when": "docker-compose.yml",
+        "command": "docker compose up -d",
+        "url": "http://localhost"
+      }
+    ],
+    "env": {
+      "MAGE_MODE": "developer"
+    }
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "magento-hints"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "app/design/frontend/*/*/**/templates/**/*.phtml",
+      "app/code/*/*/view/frontend/templates/**/*.phtml"
+    ],
+    "exclude": [],
+    "kind": "magento-template"
+  },
+  "styling": [
+    {
+      "glob": "*.phtml",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.less",
+      "kind": "css"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "app/design/frontend/Acme/default/web/css/source/_theme.less"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "bin/magento deploy:mode:set production"
+    ],
+    "outputGlobs": [
+      "pub/static/frontend/**/*.{js,html}",
+      "var/view_preprocessed/**/*.phtml"
+    ],
+    "forbidden": [
+      "debugging-hint-template-file"
+    ]
+  },
+  "promote": {
+    "routeFile": "app/design/frontend/Acme/default/Magento_Cms/templates/{kebab}.phtml",
+    "indexFile": "app/design/frontend/Acme/default/Magento_Cms/templates/home.phtml",
+    "componentFile": "app/design/frontend/Acme/default/Magento_Theme/templates/{kebab}.phtml",
+    "assetDir": "app/design/frontend/Acme/default/web/images/",
+    "assetUrl": "{{view url=\"images/{file}\"}}",
+    "fontDir": "app/design/frontend/Acme/default/web/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "app/design/frontend/Acme/default/web/css/source/_fonts.less",
+    "motion": "css",
+    "rules": "Use the project theme folder (rename Acme/default to the active theme). Add a CMS page whose layout update renders the template, or a block in layout XML. Escape output with $escaper. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "vendor/**",
+      "message": "Vendor modules and themes are never edited; override them in the theme."
+    },
+    {
+      "glob": "node_modules/**",
+      "message": "Vendor modules and themes are never edited; override them in the theme."
+    },
+    {
+      "glob": "generated/**",
+      "message": "Generated code is rebuilt by Magento."
+    },
+    {
+      "glob": "pub/static/**",
+      "message": "Deployed static files are generated."
+    }
+  ],
+  "editRulesFile": "skills/magento-design/SKILL.md"
+}

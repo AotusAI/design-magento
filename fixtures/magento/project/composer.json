@@ -1,0 +1,6 @@
+{
+  "name": "acme/site",
+  "require": {
+    "magento/product-community-edition": "2.4.7"
+  }
+}

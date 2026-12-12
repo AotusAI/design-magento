@@ -1,0 +1,18 @@
+{
+  "adapter": "magento",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "header",
+          "expect": "app/design/frontend/Acme/default/Magento_Theme/templates/html/header.phtml"
+        },
+        {
+          "id": "block",
+          "expect": "vendor/magento/module-cms/view/frontend/templates/widget/static_block/default.phtml"
+        }
+      ]
+    }
+  ]
+}
